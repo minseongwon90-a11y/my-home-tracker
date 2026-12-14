@@ -28,14 +28,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.48;
     }
     .container {
       max-width: 1180px;
       margin: 0 auto;
       padding: 20px 16px 60px;
     }
-    /* 틀 고정 없음: 모든 요소는 자연스럽게 스크롤됩니다 */
     .header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -50,7 +49,7 @@
     }
     .header h1 {
       margin: 0 0 6px;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       letter-spacing: -0.02em;
     }
     .meta-row {
@@ -71,6 +70,7 @@
       border: 1px solid var(--border);
       background: #f9fafb;
       color: #374151;
+      white-space: nowrap;
     }
     .badge.live { background: var(--green-soft); color: var(--green); border-color: #a7f3d0; }
     .badge.sample { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
@@ -122,7 +122,6 @@
     }
     .subtext { font-size: 0.82rem; color: var(--muted); }
 
-    /* Profile summary box */
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -138,7 +137,6 @@
     .kpi .k-val { font-size: 1.02rem; font-weight: 700; }
     .kpi .k-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    /* Station Filter Chips */
     .chip-bar {
       display: flex;
       flex-wrap: wrap;
@@ -160,15 +158,6 @@
     .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .chip.active { background: #111827; color: #fff; border-color: #111827; }
 
-    /* Controls row */
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
     .toggle-label {
       display: inline-flex;
       align-items: center;
@@ -179,19 +168,20 @@
       user-select: none;
     }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
+    /* 가로 스크롤 없는 4열 맞춤 테이블 */
+    .table-wrap { width: 100%; }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
-      font-size: 0.87rem;
+      table-layout: fixed;
+      font-size: 0.88rem;
     }
     th, td {
-      padding: 11px 10px;
+      padding: 13px 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
+      word-break: keep-all;
     }
     th {
       font-size: 0.78rem;
@@ -200,8 +190,29 @@
       background: #f9fafb;
     }
     tr:hover td { background: #fafafa; }
-    .apt-name { font-weight: 700; font-size: 0.92rem; }
-    .apt-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .col-station { width: 102px; }
+    .col-apt { width: 31%; }
+    .col-price { width: 32%; }
+    .col-loan { width: 27%; }
+
+    .apt-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .apt-sub { font-size: 0.77rem; color: var(--muted); }
+
+    .price-cell-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
     .area-btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
     .area-btn {
       padding: 3px 8px;
@@ -216,21 +227,41 @@
       color: #fff;
       border-color: var(--primary);
     }
-    .price-main { font-size: 0.98rem; font-weight: 800; }
-    .diff-up { color: var(--up); font-size: 0.76rem; font-weight: 600; }
-    .diff-down { color: var(--down); font-size: 0.76rem; font-weight: 600; }
+    .price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .price-main { font-size: 1.06rem; font-weight: 800; color: var(--text); }
+    .diff-up { color: var(--up); font-size: 0.78rem; font-weight: 700; }
+    .diff-down { color: var(--down); font-size: 0.78rem; font-weight: 700; }
     .diff-flat { color: var(--muted); font-size: 0.76rem; }
-    .loan-box { font-size: 0.81rem; }
+    .deal-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .loan-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
     .loan-tag {
       display: inline-block;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 5px;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
     .loan-tag.newborn { background: var(--green-soft); color: var(--green); }
     .loan-tag.general { background: var(--primary-soft); color: var(--primary); }
+    .loan-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      line-height: 1.4;
+    }
 
     /* Station Dropdown for Chart */
     .dropdown-wrap { position: relative; display: inline-block; }
@@ -273,10 +304,9 @@
     .range-btns { display: flex; gap: 5px; }
     .range-btns button.active { background: #111827; color: #fff; border-color: #111827; }
 
-    /* Subscriptions */
     .sub-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 12px;
     }
     .sub-card {
@@ -299,7 +329,6 @@
       font-size: 0.8rem;
     }
 
-    /* Simulator */
     .sim-row {
       display: flex;
       flex-wrap: wrap;
@@ -308,7 +337,7 @@
     }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .field input, .field select {
+    .field input {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -339,16 +368,35 @@
       padding-top: 10px;
       border-top: 1px dashed var(--border);
     }
-    @media (max-width: 640px) {
+
+    /* 스마트폰(768px 이하)에서는 가로 스크롤 없이 1단지 1카드 형태로 자동 전환 */
+    @media (max-width: 768px) {
       .header { padding: 16px; }
       .card { padding: 15px; }
-      .chart-box { height: 270px; }
+      .chart-box { height: 265px; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 14px;
+        margin-bottom: 11px;
+        background: #fff;
+      }
+      tbody tr:hover td { background: transparent; }
+      td {
+        border-bottom: none;
+        padding: 4px 0;
+        width: 100% !important;
+      }
+      td.cell-station:empty { display: none; }
+      .apt-name { font-size: 1.03rem; margin-top: 2px; }
+      .loan-box { margin-top: 6px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 상단 헤더 -->
     <div class="header">
       <div>
         <h1>우리집 부동산 트래커 (84㎡ 이상)</h1>
@@ -364,7 +412,6 @@
       </div>
     </div>
 
-    <!-- 우리 가족 맞춤 조건 요약 -->
     <div class="card">
       <div class="section-head">
         <h2>우리 가족 조건 & 정책 대출 기준</h2>
@@ -374,7 +421,6 @@
       <div class="source-footer" id="policyNote"></div>
     </div>
 
-    <!-- 주간 실거래가 변화 그래프 -->
     <div class="card">
       <div class="section-head">
         <div>
@@ -396,15 +442,14 @@
       <div class="chart-box">
         <canvas id="weeklyChart"></canvas>
       </div>
-      <div class="source-footer">출처: 국토교통부 아파트 매매 실거래가 공개시스템 (주 단위 거래 평균가, 거래 없는 주는 선 연결 표시)</div>
+      <div class="source-footer">출처: 국토교통부 아파트 매매 실거래가 공개시스템 (주 단위 거래 중앙값, 거래 없는 주는 선 연결 표시)</div>
     </div>
 
-    <!-- 주요 아파트별 실거래가 (일 단위 업데이트) -->
     <div class="card">
       <div class="section-head">
         <div>
           <h2>주요 아파트별 실거래가 (전용 84㎡ 이상)</h2>
-          <div class="subtext">평형 버튼을 눌러도 리스트 순서가 바뀌지 않고 해당 행의 가격·대출만 즉시 전환됩니다.</div>
+          <div class="subtext">평형 버튼을 눌러도 리스트 순서가 바뀌지 않고 해당 행의 시세·대출만 즉시 전환됩니다.</div>
         </div>
         <label class="toggle-label">
           <input type="checkbox" id="expandAllAreas" />
@@ -418,12 +463,10 @@
         <table>
           <thead>
             <tr>
-              <th style="width:95px;">전철역</th>
-              <th>단지명 (준공·세대)</th>
-              <th style="width:170px;">보유 84㎡+ 면적</th>
-              <th style="width:130px;">최근 실거래가</th>
-              <th style="width:115px;">계약일·층</th>
-              <th style="width:210px;">예상 대출 / 필요 자기자본</th>
+              <th class="col-station">전철역</th>
+              <th class="col-apt">단지명 (준공·세대)</th>
+              <th class="col-price">면적 · 최근 실거래가 · 계약일</th>
+              <th class="col-loan">예상 대출 / 필요 자기자본</th>
             </tr>
           </thead>
           <tbody id="aptTableBody"></tbody>
@@ -432,7 +475,6 @@
       <div class="source-footer" id="tradeSourceFooter"></div>
     </div>
 
-    <!-- 예정된 청약 소식 -->
     <div class="card">
       <div class="section-head">
         <div>
@@ -444,7 +486,6 @@
       <div class="source-footer" id="subSourceFooter"></div>
     </div>
 
-    <!-- 간편 대출 한도 시뮬레이터 -->
     <div class="card">
       <div class="section-head">
         <h2>가격대별 대출 가능액 빠른 시뮬레이터</h2>
@@ -470,7 +511,7 @@
     const CHART_COLORS = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#0891b2", "#db2777"];
     let APP_DATA = null;
     let selectedStationFilter = "all";
-    let selectedAreasByApt = {}; // aptId -> areaGroup (평형 클릭 시 고정 유지)
+    let selectedAreasByApt = {};
     let chartMode = { type: "default", id: "default", label: "📍 주요 4개 단지 (기본)" };
     let chartWeeks = 12;
     let chartInstance = null;
@@ -506,12 +547,9 @@
     function calculateLoan(priceEok, areaSqm, profile) {
       const p = profile.policyAssumptions;
       const isNewbornEligible = profile.hasNewborn && priceEok <= p.newbornLoanMaxPriceEok && areaSqm <= p.newbornLoanMaxAreaSqm;
-
-      // LTV 한도
       const ltvRatio = (profile.isFirstTimeBuyer ? p.ltvFirstTimePercent : p.ltvGeneralPercent) / 100;
       const ltvLimit = priceEok * ltvRatio;
 
-      // 수도권 가격대별 대출 상한선 (정책 기준 반영)
       let priceCap = 6.0;
       for (const rule of p.metroPriceCapRules) {
         if (priceEok <= rule.maxPriceEok) {
@@ -597,7 +635,6 @@
       const expandAll = document.getElementById("expandAllAreas").checked;
       const stationMap = Object.fromEntries(APP_DATA.stations.map(s => [s.id, s]));
 
-      // 항상 orderIndex 순으로 고정 정렬 (평형 클릭 시 랜덤 재배치 완전 방지)
       const list = APP_DATA.apartments
         .filter(a => selectedStationFilter === "all" || a.stationId === selectedStationFilter)
         .slice()
@@ -609,9 +646,12 @@
         if (!apt.areas || apt.areas.length === 0) {
           rows.push(`
             <tr>
-              <td><span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span></td>
-              <td><div class="apt-name">${apt.name}</div><div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div></td>
-              <td colspan="4" class="subtext">최근 6개월 내 84㎡ 이상 실거래 신고 내역 없음</td>
+              <td class="cell-station"><span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span></td>
+              <td>
+                <div class="apt-name">${apt.name}</div>
+                <div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div>
+              </td>
+              <td colspan="2" class="subtext">최근 6개월 내 84㎡ 이상 실거래 신고 내역 없음</td>
             </tr>
           `);
           return;
@@ -634,23 +674,28 @@
 
           rows.push(`
             <tr>
-              <td>${rowIdx === 0 ? `<span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span>` : ""}</td>
+              <td class="cell-station">${rowIdx === 0 ? `<span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span>` : ""}</td>
               <td>
-                ${rowIdx === 0 ? `<div class="apt-name">${apt.name}</div><div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div>` : `<div class="apt-sub">↳ ${apt.name} 추가 평형</div>`}
-              </td>
-              <td>${areaButtons}</td>
-              <td>
-                <div class="price-main">${formatEok(areaObj.latestPriceEok)}</div>
-                <div>${formatDiff(areaObj.diffMan)}</div>
+                ${rowIdx === 0
+                  ? `<div class="apt-name">${apt.name}</div>
+                     <div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div>`
+                  : `<div class="apt-sub">↳ ${apt.name} (${areaObj.areaLabel})</div>`}
               </td>
               <td>
-                <div>${areaObj.latestDate}</div>
-                <div class="apt-sub">${areaObj.latestFloor}층 · 6개월 ${areaObj.tradeCount6m}건</div>
+                <div class="price-cell-top">${areaButtons}</div>
+                <div class="price-line">
+                  <span class="price-main">${formatEok(areaObj.latestPriceEok)}</span>
+                  ${formatDiff(areaObj.diffMan)}
+                </div>
+                <div class="deal-meta">${areaObj.latestDate} · ${areaObj.latestFloor}층 · 6개월 ${areaObj.tradeCount6m}건</div>
               </td>
               <td>
                 <div class="loan-box">
-                  <span class="loan-tag ${loan.tagClass}">${loan.label}</span><br/>
-                  대출 약 <strong>${formatEok(loan.maxLoan)}</strong> · 자기자본 <strong>${formatEok(loan.equity)}</strong>
+                  <span class="loan-tag ${loan.tagClass}">${loan.label}</span>
+                  <div class="loan-numbers">
+                    <span>대출 <strong>${formatEok(loan.maxLoan)}</strong></span>
+                    <span>자기자본 <strong>${formatEok(loan.equity)}</strong></span>
+                  </div>
                 </div>
               </td>
             </tr>
@@ -660,7 +705,6 @@
 
       tbody.innerHTML = rows.join("");
 
-      // 평형 버튼 이벤트: 리스트 순서 변경 없이 선택 면적만 갱신
       tbody.querySelectorAll(".area-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedAreasByApt[btn.dataset.aptId] = Number(btn.dataset.area);
@@ -853,7 +897,6 @@
       }
     }
 
-    // 이벤트 연결
     document.getElementById("expandAllAreas").addEventListener("change", renderTable);
     document.getElementById("refreshBtn").addEventListener("click", () => {
       loadData();
