@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리집 부동산 트래커 | 수지·기흥·분당 84㎡+</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --up: #dc2626;
+      --down: #2563eb;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    /* 틀 고정 없음: 모든 요소는 자연스럽게 스크롤됩니다 */
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #374151;
+    }
+    .badge.live { background: var(--green-soft); color: var(--green); border-color: #a7f3d0; }
+    .badge.sample { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .badge.primary { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover, .btn:hover { background: #f3f4f6; }
+    button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-primary:hover { background: #1d4ed8; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+    .subtext { font-size: 0.82rem; color: var(--muted); }
+
+    /* Profile summary box */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .kpi .k-label { font-size: 0.76rem; color: var(--muted); margin-bottom: 3px; }
+    .kpi .k-val { font-size: 1.02rem; font-weight: 700; }
+    .kpi .k-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* Station Filter Chips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .chip.active { background: #111827; color: #fff; border-color: #111827; }
+
+    /* Controls row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      background: #f9fafb;
+    }
+    tr:hover td { background: #fafafa; }
+    .apt-name { font-weight: 700; font-size: 0.92rem; }
+    .apt-sub { font-size: 0.76rem; color: var(--muted); }
+    .area-btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
+    .area-btn {
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .area-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .price-main { font-size: 0.98rem; font-weight: 800; }
+    .diff-up { color: var(--up); font-size: 0.76rem; font-weight: 600; }
+    .diff-down { color: var(--down); font-size: 0.76rem; font-weight: 600; }
+    .diff-flat { color: var(--muted); font-size: 0.76rem; }
+    .loan-box { font-size: 0.81rem; }
+    .loan-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .loan-tag.newborn { background: var(--green-soft); color: var(--green); }
+    .loan-tag.general { background: var(--primary-soft); color: var(--primary); }
+
+    /* Station Dropdown for Chart */
+    .dropdown-wrap { position: relative; display: inline-block; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 245px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      padding: 6px;
+      z-index: 50;
+      display: none;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .dropdown-item:hover { background: #f3f4f6; }
+    .dropdown-item.selected { background: var(--primary-soft); color: var(--primary); }
+    .dropdown-divider { height: 1px; background: var(--border); margin: 5px 0; }
+
+    .chart-box {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+    .range-btns { display: flex; gap: 5px; }
+    .range-btns button.active { background: #111827; color: #fff; border-color: #111827; }
+
+    /* Subscriptions */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sub-title { font-weight: 800; font-size: 0.96rem; margin: 4px 0; }
+    .sub-meta { font-size: 0.8rem; color: var(--muted); }
+    .sub-advice {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Simulator */
+    .sim-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .field input, .field select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      min-width: 130px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+    .source-footer {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    @media (max-width: 640px) {
+      .header { padding: 16px; }
+      .card { padding: 15px; }
+      .chart-box { height: 270px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 헤더 -->
+    <div class="header">
+      <div>
+        <h1>우리집 부동산 트래커 (84㎡ 이상)</h1>
+        <div class="meta-row">
+          <span id="statusBadge" class="badge">불러오는 중...</span>
+          <span id="updatedAtText">최종 업데이트 확인 중</span>
+          <span>대상: 동천·수지구청·성복·상현·죽전·오리·구성역</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" id="shareBtn">아내에게 링크 복사</button>
+        <button id="refreshBtn">새로고침</button>
+      </div>
+    </div>
+
+    <!-- 우리 가족 맞춤 조건 요약 -->
+    <div class="card">
+      <div class="section-head">
+        <h2>우리 가족 조건 & 정책 대출 기준</h2>
+        <span class="subtext">config/profile.json 기준 자동 반영 (일 단위 시세·정책 점검)</span>
+      </div>
+      <div class="profile-grid" id="profileGrid"></div>
+      <div class="source-footer" id="policyNote"></div>
+    </div>
+
+    <!-- 주간 실거래가 변화 그래프 -->
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>주간 실거래가 변화 그래프 (대표 84㎡+ 기준)</h2>
+          <div class="subtext" id="chartSubtitle">주요 4개 단지 추이를 비교합니다. 드롭다운에서 전철역을 선택하면 해당 역 단지를 한눈에 볼 수 있습니다.</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="dropdown-wrap">
+            <button id="chartGroupBtn">📍 주요 4개 단지 (기본) ▾</button>
+            <div class="dropdown-menu" id="chartGroupMenu"></div>
+          </div>
+          <div class="range-btns">
+            <button data-weeks="4">4주</button>
+            <button data-weeks="12" class="active">12주</button>
+            <button data-weeks="24">24주</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="weeklyChart"></canvas>
+      </div>
+      <div class="source-footer">출처: 국토교통부 아파트 매매 실거래가 공개시스템 (주 단위 거래 평균가, 거래 없는 주는 선 연결 표시)</div>
+    </div>
+
+    <!-- 주요 아파트별 실거래가 (일 단위 업데이트) -->
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>주요 아파트별 실거래가 (전용 84㎡ 이상)</h2>
+          <div class="subtext">평형 버튼을 눌러도 리스트 순서가 바뀌지 않고 해당 행의 가격·대출만 즉시 전환됩니다.</div>
+        </div>
+        <label class="toggle-label">
+          <input type="checkbox" id="expandAllAreas" />
+          모든 84㎡+ 평형 한눈에 펼치기
+        </label>
+      </div>
+
+      <div class="chip-bar" id="stationChips"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px;">전철역</th>
+              <th>단지명 (준공·세대)</th>
+              <th style="width:170px;">보유 84㎡+ 면적</th>
+              <th style="width:130px;">최근 실거래가</th>
+              <th style="width:115px;">계약일·층</th>
+              <th style="width:210px;">예상 대출 / 필요 자기자본</th>
+            </tr>
+          </thead>
+          <tbody id="aptTableBody"></tbody>
+        </table>
+      </div>
+      <div class="source-footer" id="tradeSourceFooter"></div>
+    </div>
+
+    <!-- 예정된 청약 소식 -->
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>용인·성남 예정 청약 소식 & 우리 가족 유불리 분석</h2>
+          <div class="subtext">한국부동산원 청약홈 공식 공고 자동 수집 (신혼·신생아·용인 거주 조건 반영)</div>
+        </div>
+      </div>
+      <div class="sub-grid" id="subGrid"></div>
+      <div class="source-footer" id="subSourceFooter"></div>
+    </div>
+
+    <!-- 간편 대출 한도 시뮬레이터 -->
+    <div class="card">
+      <div class="section-head">
+        <h2>가격대별 대출 가능액 빠른 시뮬레이터</h2>
+        <span class="subtext">관심 매물 호가나 예상 분양가를 입력해 즉시 확인하세요.</span>
+      </div>
+      <div class="sim-row">
+        <div class="field">
+          <label for="simPrice">매매가 / 분양가 (억원)</label>
+          <input type="number" id="simPrice" value="13.5" step="0.1" min="1" max="50" />
+        </div>
+        <div class="field">
+          <label for="simArea">전용면적 (㎡)</label>
+          <input type="number" id="simArea" value="84" step="1" min="84" max="200" />
+        </div>
+        <div class="kpi" style="flex:1; min-width:250px;" id="simResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CHART_COLORS = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#0891b2", "#db2777"];
+    let APP_DATA = null;
+    let selectedStationFilter = "all";
+    let selectedAreasByApt = {}; // aptId -> areaGroup (평형 클릭 시 고정 유지)
+    let chartMode = { type: "default", id: "default", label: "📍 주요 4개 단지 (기본)" };
+    let chartWeeks = 12;
+    let chartInstance = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function formatEok(val) {
+      if (val === null || val === undefined || isNaN(val)) return "-";
+      return `${Number(val).toFixed(2).replace(/\.00$/, "")}억`;
+    }
+
+    function formatDiff(diffMan) {
+      if (!diffMan) return `<span class="diff-flat">직전 대비 보합</span>`;
+      const absEok = Math.abs(diffMan) >= 10000
+        ? `${(Math.abs(diffMan)/10000).toFixed(2)}억`
+        : `${Math.abs(diffMan).toLocaleString()}만`;
+      if (diffMan > 0) return `<span class="diff-up">▲ ${absEok}</span>`;
+      return `<span class="diff-down">▼ ${absEok}</span>`;
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + "T00:00:00+09:00");
+      const now = new Date();
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function calculateLoan(priceEok, areaSqm, profile) {
+      const p = profile.policyAssumptions;
+      const isNewbornEligible = profile.hasNewborn && priceEok <= p.newbornLoanMaxPriceEok && areaSqm <= p.newbornLoanMaxAreaSqm;
+
+      // LTV 한도
+      const ltvRatio = (profile.isFirstTimeBuyer ? p.ltvFirstTimePercent : p.ltvGeneralPercent) / 100;
+      const ltvLimit = priceEok * ltvRatio;
+
+      // 수도권 가격대별 대출 상한선 (정책 기준 반영)
+      let priceCap = 6.0;
+      for (const rule of p.metroPriceCapRules) {
+        if (priceEok <= rule.maxPriceEok) {
+          priceCap = rule.maxLoanEok;
+          break;
+        }
+      }
+
+      const dsrCap = p.dsrEstimateLoanCapEok;
+      let maxLoan = Math.min(ltvLimit, priceCap, dsrCap);
+      let label = "일반 주담대";
+      let tagClass = "general";
+
+      if (isNewbornEligible) {
+        maxLoan = Math.min(ltvLimit, p.newbornLoanLimitEok, dsrCap);
+        label = "신생아 특례 가능";
+        tagClass = "newborn";
+      }
+
+      maxLoan = Math.max(0, Math.round(maxLoan * 100) / 100);
+      const equity = Math.max(0, Math.round((priceEok - maxLoan) * 100) / 100);
+      return { maxLoan, equity, label, tagClass, priceCap };
+    }
+
+    function renderProfile() {
+      const pf = APP_DATA.profile;
+      const birth = new Date(pf.newbornBirthDate + "T00:00:00+09:00");
+      const twoYearLimit = new Date(birth);
+      twoYearLimit.setFullYear(twoYearLimit.getFullYear() + 2);
+      const limitStr = twoYearLimit.toISOString().slice(0, 10);
+      const newbornRemainDays = daysUntil(limitStr);
+
+      const grid = document.getElementById("profileGrid");
+      grid.innerHTML = `
+        <div class="kpi">
+          <div class="k-label">가구 · 거주 조건</div>
+          <div class="k-val">${pf.isNewlywed ? "신혼부부" : "일반"} · ${pf.isHomeless ? "무주택" : "유주택"}</div>
+          <div class="k-sub">${pf.residenceRegion} (용인 당해 우선)</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">신생아 특공·특례 기한</div>
+          <div class="k-val">D-${newbornRemainDays > 0 ? newbornRemainDays : 0}</div>
+          <div class="k-sub">${pf.newbornBirthDate} 출생 (~${limitStr})</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">부부합산 연소득</div>
+          <div class="k-val">약 ${pf.annualIncomeEok}억 원</div>
+          <div class="k-sub">특례·특공 소득요건 충족 구간</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">검색 대상 면적</div>
+          <div class="k-val">전용 ${pf.minAreaSqm}㎡ 이상</div>
+          <div class="k-sub">84㎡ 미만 평형 자동 제외</div>
+        </div>
+      `;
+      document.getElementById("policyNote").textContent = `※ 대출 계산 참고: ${pf.policyAssumptions.note}`;
+    }
+
+    function renderStationChips() {
+      const container = document.getElementById("stationChips");
+      const allCount = APP_DATA.apartments.length;
+      let html = `<button class="chip ${selectedStationFilter === "all" ? "active" : ""}" data-st="all">전체 7개역 (${allCount})</button>`;
+      APP_DATA.stations.forEach(st => {
+        const cnt = APP_DATA.apartments.filter(a => a.stationId === st.id).length;
+        html += `
+          <button class="chip ${selectedStationFilter === st.id ? "active" : ""}" data-st="${st.id}">
+            <span class="dot" style="background:${st.color}"></span>
+            ${st.name} (${cnt})
+          </button>`;
+      });
+      container.innerHTML = html;
+      container.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedStationFilter = btn.dataset.st;
+          renderStationChips();
+          renderTable();
+        });
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("aptTableBody");
+      const expandAll = document.getElementById("expandAllAreas").checked;
+      const stationMap = Object.fromEntries(APP_DATA.stations.map(s => [s.id, s]));
+
+      // 항상 orderIndex 순으로 고정 정렬 (평형 클릭 시 랜덤 재배치 완전 방지)
+      const list = APP_DATA.apartments
+        .filter(a => selectedStationFilter === "all" || a.stationId === selectedStationFilter)
+        .slice()
+        .sort((a, b) => a.orderIndex - b.orderIndex);
+
+      const rows = [];
+      list.forEach(apt => {
+        const st = stationMap[apt.stationId];
+        if (!apt.areas || apt.areas.length === 0) {
+          rows.push(`
+            <tr>
+              <td><span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span></td>
+              <td><div class="apt-name">${apt.name}</div><div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div></td>
+              <td colspan="4" class="subtext">최근 6개월 내 84㎡ 이상 실거래 신고 내역 없음</td>
+            </tr>
+          `);
+          return;
+        }
+
+        const areasToRender = expandAll
+          ? apt.areas
+          : [apt.areas.find(a => a.areaGroup === selectedAreasByApt[apt.id]) || apt.areas[0]];
+
+        areasToRender.forEach((areaObj, rowIdx) => {
+          const loan = calculateLoan(areaObj.latestPriceEok, areaObj.areaGroup, APP_DATA.profile);
+          const areaButtons = expandAll
+            ? `<span class="badge primary">${areaObj.areaLabel} (${areaObj.latestAreaExact}㎡)</span>`
+            : `<div class="area-btn-group">
+                ${apt.areas.map(a => `
+                  <button class="area-btn ${a.areaGroup === areaObj.areaGroup ? "active" : ""}"
+                    data-apt-id="${apt.id}" data-area="${a.areaGroup}">${a.areaLabel}</button>
+                `).join("")}
+              </div>`;
+
+          rows.push(`
+            <tr>
+              <td>${rowIdx === 0 ? `<span class="badge"><span class="dot" style="background:${st.color};width:7px;height:7px;border-radius:50%"></span>${st.name}</span>` : ""}</td>
+              <td>
+                ${rowIdx === 0 ? `<div class="apt-name">${apt.name}</div><div class="apt-sub">${apt.umdNm} · ${apt.buildYear || "-"}년 · ${apt.households ? apt.households.toLocaleString()+"세대" : ""}</div>` : `<div class="apt-sub">↳ ${apt.name} 추가 평형</div>`}
+              </td>
+              <td>${areaButtons}</td>
+              <td>
+                <div class="price-main">${formatEok(areaObj.latestPriceEok)}</div>
+                <div>${formatDiff(areaObj.diffMan)}</div>
+              </td>
+              <td>
+                <div>${areaObj.latestDate}</div>
+                <div class="apt-sub">${areaObj.latestFloor}층 · 6개월 ${areaObj.tradeCount6m}건</div>
+              </td>
+              <td>
+                <div class="loan-box">
+                  <span class="loan-tag ${loan.tagClass}">${loan.label}</span><br/>
+                  대출 약 <strong>${formatEok(loan.maxLoan)}</strong> · 자기자본 <strong>${formatEok(loan.equity)}</strong>
+                </div>
+              </td>
+            </tr>
+          `);
+        });
+      });
+
+      tbody.innerHTML = rows.join("");
+
+      // 평형 버튼 이벤트: 리스트 순서 변경 없이 선택 면적만 갱신
+      tbody.querySelectorAll(".area-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAreasByApt[btn.dataset.aptId] = Number(btn.dataset.area);
+          renderTable();
+        });
+      });
+    }
+
+    function buildChartMenu() {
+      const menu = document.getElementById("chartGroupMenu");
+      let html = `
+        <button class="dropdown-item ${chartMode.type === "default" ? "selected" : ""}" data-type="default" data-id="default" data-label="📍 주요 4개 단지 (기본)">
+          <span>📍 주요 4개 단지 (기본)</span>
+          <span class="subtext">4개</span>
+        </button>
+        <div class="dropdown-divider"></div>
+      `;
+      APP_DATA.stations.forEach(st => {
+        const cnt = APP_DATA.apartments.filter(a => a.stationId === st.id).length;
+        const isSel = chartMode.type === "station" && chartMode.id === st.id;
+        html += `
+          <button class="dropdown-item ${isSel ? "selected" : ""}" data-type="station" data-id="${st.id}" data-label="${st.name} 단지 모음">
+            <span style="display:flex;align-items:center;gap:7px;">
+              <span style="width:9px;height:9px;border-radius:50%;background:${st.color};display:inline-block;"></span>
+              ${st.name}
+            </span>
+            <span class="subtext">${cnt}개 단지</span>
+          </button>
+        `;
+      });
+      menu.innerHTML = html;
+
+      menu.querySelectorAll(".dropdown-item").forEach(item => {
+        item.addEventListener("click", () => {
+          chartMode = {
+            type: item.dataset.type,
+            id: item.dataset.id,
+            label: item.dataset.label
+          };
+          document.getElementById("chartGroupBtn").textContent = `${chartMode.label} ▾`;
+          menu.classList.remove("open");
+          buildChartMenu();
+          renderChart();
+        });
+      });
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById("weeklyChart").getContext("2d");
+      const totalWeeks = APP_DATA.weekLabels.length;
+      const startIdx = Math.max(0, totalWeeks - chartWeeks);
+      const labels = APP_DATA.weekLabels.slice(startIdx);
+
+      let targetApts = [];
+      if (chartMode.type === "default") {
+        const idSet = new Set(APP_DATA.defaultChartAptIds);
+        targetApts = APP_DATA.apartments.filter(a => idSet.has(a.id));
+        document.getElementById("chartSubtitle").textContent = "동천·수지구청·성복·구성 대표 4개 단지 주간 추이 (전철역 드롭다운으로 역별 비교 가능)";
+      } else {
+        targetApts = APP_DATA.apartments.filter(a => a.stationId === chartMode.id);
+        document.getElementById("chartSubtitle").textContent = `${chartMode.label}에 속한 ${targetApts.length}개 단지의 최근 ${chartWeeks}주 실거래가 추이`;
+      }
+
+      const datasets = targetApts.map((apt, i) => ({
+        label: apt.name,
+        data: (apt.representativeWeeklyEok || []).slice(startIdx),
+        borderColor: CHART_COLORS[i % CHART_COLORS.length],
+        backgroundColor: CHART_COLORS[i % CHART_COLORS.length] + "22",
+        borderWidth: 2.5,
+        pointRadius: 3.5,
+        pointHoverRadius: 6,
+        tension: 0.25,
+        spanGaps: true
+      }));
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } },
+            tooltip: {
+              callbacks: {
+                label: (c) => `${c.dataset.label}: ${c.parsed.y !== null ? c.parsed.y + "억" : "거래없음"}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              ticks: { callback: (v) => `${v}억` },
+              grid: { color: "#f1f5f9" }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderSubscriptions() {
+      const grid = document.getElementById("subGrid");
+      const subs = APP_DATA.subscriptions || [];
+      if (subs.length === 0) {
+        grid.innerHTML = `<div class="subtext">최근 90일 내 등록된 용인·성남 아파트 청약 공고가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = subs.map(s => {
+        const ddayBadge = s.dDay !== null
+          ? (s.status === "접수중" ? `<span class="badge live">접수중</span>`
+            : s.dDay >= 0 ? `<span class="badge primary">D-${s.dDay}</span>` : `<span class="badge">마감</span>`)
+          : `<span class="badge">${s.status}</span>`;
+
+        const favorableTrack = s.type.includes("무순위")
+          ? "무주택자 무순위 접수 가능 여부(거주지 요건) 확인"
+          : (s.isYonginPriority
+              ? "★ 유리: 신생아 우선공급 / 신혼 특공 + 용인시 당해 1순위"
+              : "신생아·신혼 특공 기타경기 지원 가능 (당해 마감 여부 확인)");
+
+        return `
+          <div class="sub-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <span class="badge">${s.regionTag} · ${s.type}</span>
+                ${ddayBadge}
+              </div>
+              <div class="sub-title">${s.houseName}</div>
+              <div class="sub-meta">${s.address}</div>
+              <div class="sub-meta" style="margin-top:6px;">
+                공급: <strong>${s.totalSupply ? s.totalSupply.toLocaleString()+"세대" : "공고 확인"}</strong><br/>
+                특공: ${s.specialStartDate || "-"} / 접수: ${s.receiptStartDate || "-"} ~ ${s.receiptEndDate || "-"}<br/>
+                당첨자 발표: ${s.winnerDate || "-"}
+              </div>
+            </div>
+            <div>
+              <div class="sub-advice">${favorableTrack}</div>
+              <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                <span class="subtext">${s.source}</span>
+                <a class="btn" href="${s.url}" target="_blank" rel="noopener">청약홈 공고 ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateSimulator() {
+      if (!APP_DATA) return;
+      const price = parseFloat(document.getElementById("simPrice").value) || 0;
+      const area = parseFloat(document.getElementById("simArea").value) || 84;
+      const res = calculateLoan(price, area, APP_DATA.profile);
+      document.getElementById("simResult").innerHTML = `
+        <div class="k-label">우리 가족 예상 자금 계획 (${res.label})</div>
+        <div class="k-val">대출 가능 약 ${formatEok(res.maxLoan)} / 필요 자기자본 약 ${formatEok(res.equity)}</div>
+        <div class="k-sub">수도권 가격대 상한 ${res.priceCap}억 · 연소득 ${APP_DATA.profile.annualIncomeEok}억 DSR 추정 반영</div>
+      `;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data/latest.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("latest.json 로드 실패");
+        APP_DATA = await res.json();
+
+        const badge = document.getElementById("statusBadge");
+        if (APP_DATA.isSampleData) {
+          badge.className = "badge sample";
+          badge.textContent = "초기 샘플 데이터 (Actions 실행 전)";
+        } else {
+          badge.className = "badge live";
+          badge.textContent = "자동 업데이트 정상";
+        }
+        document.getElementById("updatedAtText").textContent = `최종 갱신: ${APP_DATA.updatedAt}`;
+        document.getElementById("tradeSourceFooter").textContent = `출처: ${APP_DATA.dataSources.trades} (해제 거래 제외 · 매일 아침 자동 수집)`;
+        document.getElementById("subSourceFooter").textContent = `출처: ${APP_DATA.dataSources.subscriptions}`;
+
+        renderProfile();
+        renderStationChips();
+        renderTable();
+        buildChartMenu();
+        renderChart();
+        renderSubscriptions();
+        updateSimulator();
+      } catch (err) {
+        document.getElementById("statusBadge").textContent = "데이터 로드 오류";
+        console.error(err);
+      }
+    }
+
+    // 이벤트 연결
+    document.getElementById("expandAllAreas").addEventListener("change", renderTable);
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadData();
+      showToast("최신 데이터를 다시 불러왔습니다.");
+    });
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("페이지 주소를 복사했습니다! 카카오톡으로 아내분께 보내보세요.");
+      } catch {
+        prompt("아래 주소를 복사해서 공유하세요:", url);
+      }
+    });
+
+    const chartBtn = document.getElementById("chartGroupBtn");
+    const chartMenu = document.getElementById("chartGroupMenu");
+    chartBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chartMenu.classList.toggle("open");
+    });
+    document.addEventListener("click", () => chartMenu.classList.remove("open"));
+
+    document.querySelectorAll(".range-btns button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".range-btns button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        chartWeeks = Number(btn.dataset.weeks);
+        renderChart();
+      });
+    });
+
+    document.getElementById("simPrice").addEventListener("input", updateSimulator);
+    document.getElementById("simArea").addEventListener("input", updateSimulator);
+
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+{
+  "stations": [
+    {
+      "id": "dongcheon",
+      "name": "동천역",
+      "line": "신분당선",
+      "color": "#D4003B",
+      "region": "용인시 수지구"
+    },
+    {
+      "id": "sujigucheong",
+      "name": "수지구청역",
+      "line": "신분당선",
+      "color": "#D4003B",
+      "region": "용인시 수지구"
+    },
+    {
+      "id": "seongbok",
+      "name": "성복역",
+      "line": "신분당선",
+      "color": "#D4003B",
+      "region": "용인시 수지구"
+    },
+    {
+      "id": "sanghyeon",
+      "name": "상현역",
+      "line": "신분당선",
+      "color": "#D4003B",
+      "region": "용인시 수지구"
+    },
+    {
+      "id": "jukjeon",
+      "name": "죽전역",
+      "line": "수인분당선",
+      "color": "#F5A200",
+      "region": "용인시 수지구"
+    },
+    {
+      "id": "ori",
+      "name": "오리역",
+      "line": "수인분당선",
+      "color": "#F5A200",
+      "region": "성남시 분당구"
+    },
+    {
+      "id": "guseong",
+      "name": "구성역",
+      "line": "GTX-A·수인분당",
+      "color": "#9A6292",
+      "region": "용인시 기흥구"
+    }
+  ],
+  "defaultChartAptIds": [
+    "dongcheon-ep3",
+    "suji-epyeonhan",
+    "seongbok-lotte-gold",
+    "guseong-platform"
+  ],
+  "apartments": [
+    {
+      "id": "dongcheon-ep3",
+      "stationId": "dongcheon",
+      "name": "래미안 이스트팰리스 3단지",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "이스트팰리스",
+        "3단지"
+      ],
+      "buildYear": 2010,
+      "households": 885
+    },
+    {
+      "id": "dongcheon-xi",
+      "stationId": "dongcheon",
+      "name": "동천자이",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "동천자이"
+      ],
+      "excludeKeywords": [
+        "2차"
+      ],
+      "buildYear": 2018,
+      "households": 1437
+    },
+    {
+      "id": "dongcheon-ep4",
+      "stationId": "dongcheon",
+      "name": "래미안 이스트팰리스 4단지",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "이스트팰리스",
+        "4단지"
+      ],
+      "buildYear": 2010,
+      "households": 489
+    },
+    {
+      "id": "suji-epyeonhan",
+      "stationId": "sujigucheong",
+      "name": "e편한세상 수지",
+      "lawdCd": "41465",
+      "umdNm": "풍덕천동",
+      "matchKeywords": [
+        "e편한세상수지"
+      ],
+      "buildYear": 2017,
+      "households": 1237
+    },
+    {
+      "id": "suji-raemian-ep",
+      "stationId": "sujigucheong",
+      "name": "래미안 수지 이스트파크",
+      "lawdCd": "41465",
+      "umdNm": "풍덕천동",
+      "matchKeywords": [
+        "수지이스트파크"
+      ],
+      "buildYear": 2015,
+      "households": 845
+    },
+    {
+      "id": "suji-park-prugio",
+      "stationId": "sujigucheong",
+      "name": "수지파크푸르지오",
+      "lawdCd": "41465",
+      "umdNm": "풍덕천동",
+      "matchKeywords": [
+        "수지파크푸르지오"
+      ],
+      "buildYear": 2019,
+      "households": 430
+    },
+    {
+      "id": "seongbok-lotte-gold",
+      "stationId": "seongbok",
+      "name": "성복역 롯데캐슬 골드타운",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "롯데캐슬골드타운"
+      ],
+      "buildYear": 2019,
+      "households": 2356
+    },
+    {
+      "id": "seongbok-lotte-park9",
+      "stationId": "seongbok",
+      "name": "성복역 롯데캐슬 파크나인",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "롯데캐슬파크나인"
+      ],
+      "buildYear": 2020,
+      "households": 534
+    },
+    {
+      "id": "seongbok-xi1",
+      "stationId": "seongbok",
+      "name": "버들치마을 성복자이 1차",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "성복자이",
+        "1차"
+      ],
+      "buildYear": 2010,
+      "households": 719
+    },
+    {
+      "id": "sanghyeon-gwanggyo-xi",
+      "stationId": "sanghyeon",
+      "name": "광교자이 더클래스",
+      "lawdCd": "41465",
+      "umdNm": "상현동",
+      "matchKeywords": [
+        "광교자이더클래스"
+      ],
+      "buildYear": 2012,
+      "households": 1035
+    },
+    {
+      "id": "sanghyeon-hillstate",
+      "stationId": "sanghyeon",
+      "name": "힐스테이트 광교상현",
+      "lawdCd": "41465",
+      "umdNm": "상현동",
+      "matchKeywords": [
+        "힐스테이트광교상현"
+      ],
+      "buildYear": 2019,
+      "households": 635
+    },
+    {
+      "id": "sanghyeon-manhyeon1",
+      "stationId": "sanghyeon",
+      "name": "만현마을 1단지 롯데캐슬",
+      "lawdCd": "41465",
+      "umdNm": "상현동",
+      "matchKeywords": [
+        "만현마을1단지",
+        "롯데"
+      ],
+      "buildYear": 2002,
+      "households": 510
+    },
+    {
+      "id": "jukjeon-saeteo-hill",
+      "stationId": "jukjeon",
+      "name": "새터마을 죽전힐스테이트",
+      "lawdCd": "41465",
+      "umdNm": "죽전동",
+      "matchKeywords": [
+        "죽전힐스테이트"
+      ],
+      "buildYear": 2004,
+      "households": 1998
+    },
+    {
+      "id": "jukjeon-dodam-lotte",
+      "stationId": "jukjeon",
+      "name": "도담마을 롯데캐슬",
+      "lawdCd": "41465",
+      "umdNm": "죽전동",
+      "matchKeywords": [
+        "도담마을",
+        "롯데캐슬"
+      ],
+      "buildYear": 2004,
+      "households": 436
+    },
+    {
+      "id": "jukjeon-kkotme-hyundai",
+      "stationId": "jukjeon",
+      "name": "꽃메마을 현대홈타운",
+      "lawdCd": "41465",
+      "umdNm": "죽전동",
+      "matchKeywords": [
+        "꽃메마을",
+        "현대홈타운"
+      ],
+      "buildYear": 2002,
+      "households": 1244
+    },
+    {
+      "id": "ori-kkachi-shinwon",
+      "stationId": "ori",
+      "name": "까치마을 신원",
+      "lawdCd": "41135",
+      "umdNm": "구미동",
+      "matchKeywords": [
+        "까치마을",
+        "신원"
+      ],
+      "buildYear": 1995,
+      "households": 882
+    },
+    {
+      "id": "ori-mujigae-lg",
+      "stationId": "ori",
+      "name": "무지개마을 LG",
+      "lawdCd": "41135",
+      "umdNm": "구미동",
+      "matchKeywords": [
+        "무지개",
+        "LG"
+      ],
+      "buildYear": 1995,
+      "households": 1152
+    },
+    {
+      "id": "ori-hayan-grand",
+      "stationId": "ori",
+      "name": "하얀마을 그랜드빌",
+      "lawdCd": "41135",
+      "umdNm": "구미동",
+      "matchKeywords": [
+        "그랜드빌"
+      ],
+      "buildYear": 1995,
+      "households": 902
+    },
+    {
+      "id": "guseong-platform",
+      "stationId": "guseong",
+      "name": "e편한세상 구성역 플랫폼시티",
+      "lawdCd": "41463",
+      "umdNm": "마북동",
+      "matchKeywords": [
+        "구성역플랫폼시티"
+      ],
+      "buildYear": 2024,
+      "households": 999
+    },
+    {
+      "id": "guseong-dongah-sole",
+      "stationId": "guseong",
+      "name": "동아솔레시티",
+      "lawdCd": "41463",
+      "umdNm": "보정동",
+      "matchKeywords": [
+        "동아솔레시티"
+      ],
+      "buildYear": 2000,
+      "households": 1716
+    },
+    {
+      "id": "guseong-yeonwon-samsung",
+      "stationId": "guseong",
+      "name": "연원마을 삼성명가타운",
+      "lawdCd": "41463",
+      "umdNm": "마북동",
+      "matchKeywords": [
+        "삼성명가"
+      ],
+      "buildYear": 2001,
+      "households": 1004
+    }
+  ]
+}
