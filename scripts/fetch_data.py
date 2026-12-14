@@ -2,11 +2,15 @@
 """
 매일 아침 국토교통부 아파트 매매 실거래가 API(일반/상세 자동 호환)와
 한국부동산원 청약홈 API를 수집하여 data/latest.json 을 자동 생성합니다.
+- 해제 거래(cdealType) 제외
+- 동일 세대(지번·단지·계약일·전용면적·층 일치) 정정 신고 중복 제거
+- 주간 그래프 중앙값(median) 적용
 """
 
 import json
 import os
 import re
+import statistics
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -21,7 +25,6 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_FILE = ROOT / "data" / "latest.json"
 
-# 일반 자료 및 상세 자료 엔드포인트 모두 지원
 MOLIT_ENDPOINTS = [
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
@@ -37,7 +40,6 @@ def normalize_text(text: str) -> str:
 
 
 def encode_service_key(raw_key: str) -> str:
-    """이미 인코딩된 키든 디코딩된 키든 안전하게 URL 인코딩 문자열로 통일합니다."""
     if not raw_key:
         return ""
     decoded = urllib.parse.unquote(raw_key.strip())
@@ -58,23 +60,18 @@ def get_recent_months(num_months: int = 6) -> list[str]:
 
 
 def detect_working_molit_endpoint(encoded_key: str) -> str:
-    """일반/상세 API 중 현재 인증키로 정상 응답하는 엔드포인트를 자동 선택합니다."""
     test_ym = get_recent_months(2)[1]
     for ep in MOLIT_ENDPOINTS:
         url = f"{ep}?serviceKey={encoded_key}&LAWD_CD=41465&DEAL_YMD={test_ym}&pageNo=1&numOfRows=5"
         try:
             resp = requests.get(url, timeout=15)
             root = ET.fromstring(resp.text)
-            auth_msg = root.findtext(".//returnAuthMsg")
-            result_code = root.findtext(".//resultCode")
-            if auth_msg:
-                print(f"[INFO] 엔드포인트 점검 ({ep.split('/')[-1]}): {auth_msg}")
+            if root.findtext(".//returnAuthMsg"):
                 continue
-            if result_code in ("00", "000"):
-                print(f"[INFO] 사용 가능한 실거래가 API 확인: {ep.split('/')[-1]}")
+            if root.findtext(".//resultCode") in ("00", "000"):
                 return ep
-        except Exception as exc:
-            print(f"[WARN] 엔드포인트 점검 예외 ({ep.split('/')[-1]}): {exc}")
+        except Exception:
+            pass
     return MOLIT_ENDPOINTS[0]
 
 
@@ -83,35 +80,29 @@ def fetch_molit_month(endpoint: str, encoded_key: str, lawd_cd: str, deal_ymd: s
     try:
         resp = requests.get(url, timeout=25)
         resp.raise_for_status()
-    except Exception as exc:
-        print(f"[WARN] MOLIT 요청 실패 ({lawd_cd}, {deal_ymd}): {exc}", file=sys.stderr)
-        return []
-
-    try:
         root = ET.fromstring(resp.text)
-    except ET.ParseError as exc:
-        print(f"[WARN] MOLIT XML 파싱 실패 ({lawd_cd}, {deal_ymd}): {exc}", file=sys.stderr)
+    except Exception as exc:
+        print(f"[WARN] MOLIT 조회/파싱 실패 ({lawd_cd}, {deal_ymd}): {exc}", file=sys.stderr)
         return []
 
-    auth_msg = root.findtext(".//returnAuthMsg")
-    if auth_msg:
-        print(f"[WARN] 공공데이터포털 게이트웨이 오류 ({lawd_cd}, {deal_ymd}): {auth_msg}", file=sys.stderr)
+    if root.findtext(".//returnAuthMsg"):
+        print(f"[WARN] 게이트웨이 오류 ({lawd_cd}, {deal_ymd}): {root.findtext('.//returnAuthMsg')}", file=sys.stderr)
         return []
 
     result_code = root.findtext(".//resultCode")
     if result_code and result_code not in ("00", "000"):
-        result_msg = root.findtext(".//resultMsg") or ""
-        print(f"[WARN] MOLIT API 오류 ({lawd_cd}, {deal_ymd}): {result_code} {result_msg}", file=sys.stderr)
         return []
 
-    items = []
-    for item in root.findall(".//item"):
+    # 동일 세대 정정 신고 중복 제거용 딕셔너리 (뒤에 나오는 최신 신고로 덮어씀)
+    deduped_items = {}
+    for idx, item in enumerate(root.findall(".//item")):
         cdeal_type = (item.findtext("cdealType") or item.findtext("해제여부") or "").strip()
         if cdeal_type:
             continue
 
         apt_nm = (item.findtext("aptNm") or item.findtext("아파트") or "").strip()
         umd_nm = (item.findtext("umdNm") or item.findtext("법정동") or "").strip()
+        jibun = (item.findtext("jibun") or item.findtext("지번") or "").strip()
         deal_amount_str = (item.findtext("dealAmount") or item.findtext("거래금액") or "").replace(",", "").strip()
         exclu_ar_str = (item.findtext("excluUseAr") or item.findtext("전용면적") or "").strip()
         deal_year = (item.findtext("dealYear") or item.findtext("년") or "").strip()
@@ -126,24 +117,28 @@ def fetch_molit_month(endpoint: str, encoded_key: str, lawd_cd: str, deal_ymd: s
 
         try:
             price_man = int(deal_amount_str)
-            area_sqm = float(exclu_ar_str)
+            area_sqm = round(float(exclu_ar_str), 2)
         except ValueError:
             continue
 
-        items.append({
+        deal_date = f"{deal_year}-{deal_month}-{deal_day}"
+        # 지번·단지·계약일·전용면적·층이 모두 같으면 정정 신고로 간주
+        unit_key = (lawd_cd, umd_nm, jibun, normalize_text(apt_nm), deal_date, area_sqm, floor)
+        deduped_items[unit_key] = {
             "lawdCd": lawd_cd,
             "umdNm": umd_nm,
             "aptNm": apt_nm,
             "priceMan": price_man,
             "priceEok": round(price_man / 10000.0, 2),
-            "areaSqm": round(area_sqm, 2),
+            "areaSqm": area_sqm,
             "areaGroup": int(area_sqm),
-            "dealDate": f"{deal_year}-{deal_month}-{deal_day}",
+            "dealDate": deal_date,
             "floor": floor,
             "buildYear": build_year,
             "dealingGbn": dealing_gbn,
-        })
-    return items
+        }
+
+    return list(deduped_items.values())
 
 
 def match_apartment(trade: dict, apt_cfg: dict) -> bool:
@@ -201,11 +196,12 @@ def aggregate_apartments(raw_trades: list[dict], apartments_cfg: dict, min_area:
             prev = trades[1] if len(trades) > 1 else None
             diff_man = (latest["priceMan"] - prev["priceMan"]) if prev else 0
 
+            # 주간 추이는 극단값 왜곡 방지를 위해 중앙값(median) 사용
             weekly = []
             for wb in week_buckets:
                 wk_trades = [t["priceEok"] for t in trades if wb["start"] <= t["dealDate"] <= wb["end"]]
-                avg_val = round(sum(wk_trades) / len(wk_trades), 2) if wk_trades else None
-                weekly.append(avg_val)
+                med_val = round(float(statistics.median(wk_trades)), 2) if wk_trades else None
+                weekly.append(med_val)
 
             area_summaries.append({
                 "areaGroup": area_group,
@@ -366,7 +362,7 @@ def main():
             print(f"  - {code} / {ym}: {len(month_items)}건", flush=True)
 
     if len(raw_trades) == 0:
-        print("[ERROR] 수집된 실거래가 데이터가 0건입니다. 공공데이터포털 API 승인 상태(발급 후 1~2시간 소요) 또는 활용신청 API명을 확인해 주세요.", file=sys.stderr)
+        print("[ERROR] 수집된 실거래가 데이터가 0건입니다.", file=sys.stderr)
         sys.exit(1)
 
     apartments_data, week_buckets = aggregate_apartments(raw_trades, apartments_cfg, min_area)
