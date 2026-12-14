@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
 """
-매일 아침 국토교통부 아파트 매매 실거래가 API와 한국부동산원 청약홈 API를 수집하여
-data/latest.json 을 자동 생성하는 스크립트입니다.
-
-필요한 환경변수 (GitHub Repository Secrets):
-  - MOLIT_API_KEY      : 공공데이터포털 일반 인증키 (국토교통부_아파트 매매 실거래가 자료)
-  - APPLYHOME_API_KEY  : 공공데이터포털 일반 인증키 (한국부동산원_청약홈 분양정보 조회 서비스)
-  * 두 API 모두 동일한 공공데이터포털 계정에서 발급받았다면 같은 키를 넣어도 됩니다.
+매일 아침 국토교통부 아파트 매매 실거래가 API(일반/상세 자동 호환)와
+한국부동산원 청약홈 API를 수집하여 data/latest.json 을 자동 생성합니다.
 """
 
 import json
@@ -26,7 +21,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_FILE = ROOT / "data" / "latest.json"
 
-MOLIT_ENDPOINT = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
+# 일반 자료 및 상세 자료 엔드포인트 모두 지원
+MOLIT_ENDPOINTS = [
+    "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
+    "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
+]
 APPLYHOME_APT_ENDPOINT = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail"
 APPLYHOME_REMNDR_ENDPOINT = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getRemndrLttotPblancDetail"
 
@@ -37,11 +36,12 @@ def normalize_text(text: str) -> str:
     return re.sub(r"[\s()\[\]\-·]", "", text).lower()
 
 
-def clean_api_key(raw_key: str) -> str:
-    """URL 인코딩된 키와 디코딩된 키 모두 안전하게 처리합니다."""
+def encode_service_key(raw_key: str) -> str:
+    """이미 인코딩된 키든 디코딩된 키든 안전하게 URL 인코딩 문자열로 통일합니다."""
     if not raw_key:
         return ""
-    return urllib.parse.unquote(raw_key.strip())
+    decoded = urllib.parse.unquote(raw_key.strip())
+    return urllib.parse.quote(decoded, safe="")
 
 
 def get_recent_months(num_months: int = 6) -> list[str]:
@@ -57,27 +57,45 @@ def get_recent_months(num_months: int = 6) -> list[str]:
     return months
 
 
-def fetch_molit_month(api_key: str, lawd_cd: str, deal_ymd: str) -> list[dict]:
-    """특정 법정동코드(5자리)와 연월(YYYYMM)의 아파트 매매 실거래가를 조회합니다."""
-    params = {
-        "serviceKey": api_key,
-        "LAWD_CD": lawd_cd,
-        "DEAL_YMD": deal_ymd,
-        "pageNo": 1,
-        "numOfRows": 1000,
-    }
+def detect_working_molit_endpoint(encoded_key: str) -> str:
+    """일반/상세 API 중 현재 인증키로 정상 응답하는 엔드포인트를 자동 선택합니다."""
+    test_ym = get_recent_months(2)[1]
+    for ep in MOLIT_ENDPOINTS:
+        url = f"{ep}?serviceKey={encoded_key}&LAWD_CD=41465&DEAL_YMD={test_ym}&pageNo=1&numOfRows=5"
+        try:
+            resp = requests.get(url, timeout=15)
+            root = ET.fromstring(resp.text)
+            auth_msg = root.findtext(".//returnAuthMsg")
+            result_code = root.findtext(".//resultCode")
+            if auth_msg:
+                print(f"[INFO] 엔드포인트 점검 ({ep.split('/')[-1]}): {auth_msg}")
+                continue
+            if result_code in ("00", "000"):
+                print(f"[INFO] 사용 가능한 실거래가 API 확인: {ep.split('/')[-1]}")
+                return ep
+        except Exception as exc:
+            print(f"[WARN] 엔드포인트 점검 예외 ({ep.split('/')[-1]}): {exc}")
+    return MOLIT_ENDPOINTS[0]
+
+
+def fetch_molit_month(endpoint: str, encoded_key: str, lawd_cd: str, deal_ymd: str) -> list[dict]:
+    url = f"{endpoint}?serviceKey={encoded_key}&LAWD_CD={lawd_cd}&DEAL_YMD={deal_ymd}&pageNo=1&numOfRows=1000"
     try:
-        resp = requests.get(MOLIT_ENDPOINT, params=params, timeout=20)
+        resp = requests.get(url, timeout=25)
         resp.raise_for_status()
     except Exception as exc:
         print(f"[WARN] MOLIT 요청 실패 ({lawd_cd}, {deal_ymd}): {exc}", file=sys.stderr)
         return []
 
-    items = []
     try:
         root = ET.fromstring(resp.text)
     except ET.ParseError as exc:
         print(f"[WARN] MOLIT XML 파싱 실패 ({lawd_cd}, {deal_ymd}): {exc}", file=sys.stderr)
+        return []
+
+    auth_msg = root.findtext(".//returnAuthMsg")
+    if auth_msg:
+        print(f"[WARN] 공공데이터포털 게이트웨이 오류 ({lawd_cd}, {deal_ymd}): {auth_msg}", file=sys.stderr)
         return []
 
     result_code = root.findtext(".//resultCode")
@@ -86,21 +104,22 @@ def fetch_molit_month(api_key: str, lawd_cd: str, deal_ymd: str) -> list[dict]:
         print(f"[WARN] MOLIT API 오류 ({lawd_cd}, {deal_ymd}): {result_code} {result_msg}", file=sys.stderr)
         return []
 
+    items = []
     for item in root.findall(".//item"):
-        cdeal_type = (item.findtext("cdealType") or "").strip()
-        if cdeal_type:  # 해제(취소) 거래 제외
+        cdeal_type = (item.findtext("cdealType") or item.findtext("해제여부") or "").strip()
+        if cdeal_type:
             continue
 
-        apt_nm = (item.findtext("aptNm") or "").strip()
-        umd_nm = (item.findtext("umdNm") or "").strip()
-        deal_amount_str = (item.findtext("dealAmount") or "").replace(",", "").strip()
-        exclu_ar_str = (item.findtext("excluUseAr") or "").strip()
-        deal_year = (item.findtext("dealYear") or "").strip()
-        deal_month = (item.findtext("dealMonth") or "").strip().zfill(2)
-        deal_day = (item.findtext("dealDay") or "").strip().zfill(2)
-        floor = (item.findtext("floor") or "").strip()
-        build_year = (item.findtext("buildYear") or "").strip()
-        dealing_gbn = (item.findtext("dealingGbn") or "").strip()
+        apt_nm = (item.findtext("aptNm") or item.findtext("아파트") or "").strip()
+        umd_nm = (item.findtext("umdNm") or item.findtext("법정동") or "").strip()
+        deal_amount_str = (item.findtext("dealAmount") or item.findtext("거래금액") or "").replace(",", "").strip()
+        exclu_ar_str = (item.findtext("excluUseAr") or item.findtext("전용면적") or "").strip()
+        deal_year = (item.findtext("dealYear") or item.findtext("년") or "").strip()
+        deal_month = (item.findtext("dealMonth") or item.findtext("월") or "").strip().zfill(2)
+        deal_day = (item.findtext("dealDay") or item.findtext("일") or "").strip().zfill(2)
+        floor = (item.findtext("floor") or item.findtext("층") or "").strip()
+        build_year = (item.findtext("buildYear") or item.findtext("건축년도") or "").strip()
+        dealing_gbn = (item.findtext("dealingGbn") or item.findtext("거래유형") or "").strip()
 
         if not (apt_nm and deal_amount_str and exclu_ar_str):
             continue
@@ -118,7 +137,7 @@ def fetch_molit_month(api_key: str, lawd_cd: str, deal_ymd: str) -> list[dict]:
             "priceMan": price_man,
             "priceEok": round(price_man / 10000.0, 2),
             "areaSqm": round(area_sqm, 2),
-            "areaGroup": int(area_sqm),  # 예: 84.98 -> 84
+            "areaGroup": int(area_sqm),
             "dealDate": f"{deal_year}-{deal_month}-{deal_day}",
             "floor": floor,
             "buildYear": build_year,
@@ -145,7 +164,6 @@ def match_apartment(trade: dict, apt_cfg: dict) -> bool:
 
 
 def build_week_buckets(num_weeks: int = 24) -> list[dict]:
-    """최근 24주(월요일 시작 기준) 주차 목록을 생성합니다."""
     today = datetime.now(KST).date()
     this_monday = today - timedelta(days=today.weekday())
     buckets = []
@@ -172,7 +190,6 @@ def aggregate_apartments(raw_trades: list[dict], apartments_cfg: dict, min_area:
         ]
         matched.sort(key=lambda x: x["dealDate"], reverse=True)
 
-        # 면적 그룹별(84, 101, 114 등) 정리
         by_area = defaultdict(list)
         for t in matched:
             by_area[t["areaGroup"]].append(t)
@@ -184,7 +201,6 @@ def aggregate_apartments(raw_trades: list[dict], apartments_cfg: dict, min_area:
             prev = trades[1] if len(trades) > 1 else None
             diff_man = (latest["priceMan"] - prev["priceMan"]) if prev else 0
 
-            # 주간 추이 (해당 면적)
             weekly = []
             for wb in week_buckets:
                 wk_trades = [t["priceEok"] for t in trades if wb["start"] <= t["dealDate"] <= wb["end"]]
@@ -205,7 +221,6 @@ def aggregate_apartments(raw_trades: list[dict], apartments_cfg: dict, min_area:
                 "weeklyAvgEok": weekly,
             })
 
-        # 대표 면적(84㎡ 우선, 없으면 가장 작은 84+ 면적) 기준 주간 시리즈
         rep_weekly = [None] * len(week_buckets)
         if area_summaries:
             rep = next((a for a in area_summaries if a["areaGroup"] == 84), area_summaries[0])
@@ -223,15 +238,14 @@ def aggregate_apartments(raw_trades: list[dict], apartments_cfg: dict, min_area:
             "areas": area_summaries,
             "representativeWeeklyEok": rep_weekly,
             "totalTrades6m": len(matched),
-            "source": "국토교통부 실거래가 공개시스템 (RTMSDataSvcAptTrade)",
+            "source": "국토교통부 실거래가 공개시스템",
         })
 
     return results, week_buckets
 
 
-def fetch_applyhome_notices(api_key: str) -> list[dict]:
-    """한국부동산원 청약홈 분양정보(APT + 무순위)를 조회하여 용인/성남 중심 일정을 반환합니다."""
-    if not api_key:
+def fetch_applyhome_notices(decoded_key: str) -> list[dict]:
+    if not decoded_key:
         return []
 
     today = datetime.now(KST).date()
@@ -245,7 +259,7 @@ def fetch_applyhome_notices(api_key: str) -> list[dict]:
 
     for notice_type, url in endpoints:
         params = {
-            "serviceKey": api_key,
+            "serviceKey": decoded_key,
             "page": 1,
             "perPage": 100,
             "cond[RCRIT_PBLANC_DE::GTE]": since_date,
@@ -259,11 +273,9 @@ def fetch_applyhome_notices(api_key: str) -> list[dict]:
             continue
 
         for row in payload.get("data", []):
-            area_nm = row.get("SUBSCRPT_AREA_CODE_NM") or ""
             addr = row.get("HSSPLY_ADRES") or ""
             house_nm = row.get("HOUSE_NM") or ""
 
-            # 용인시, 성남시 우선 포함 (경기 남부 인접 수원 광교도 참고 표기)
             region_tag = None
             if "용인" in addr or "용인" in house_nm:
                 region_tag = "용인시"
@@ -283,7 +295,6 @@ def fetch_applyhome_notices(api_key: str) -> list[dict]:
             tot_cnt = row.get("TOT_SUPLY_HSHLDCO") or 0
             pblanc_url = row.get("PBLANC_URL") or "https://www.applyhome.co.kr"
 
-            # D-Day 계산 (특별공급 시작일 또는 일반접수 시작일 기준)
             target_date_str = spsply_start or rcept_start
             d_day = None
             status = "예정"
@@ -320,7 +331,6 @@ def fetch_applyhome_notices(api_key: str) -> list[dict]:
                 "source": "한국부동산원 청약홈 분양정보 API",
             })
 
-    # 접수중 -> 접수예정(가까운 순) -> 마감(최근 순) 정렬
     status_rank = {"접수중": 0, "접수예정": 1, "예정": 2, "마감": 3}
     notices.sort(key=lambda x: (status_rank.get(x["status"], 9), abs(x["dDay"]) if x["dDay"] is not None else 9999))
     return notices
@@ -332,30 +342,38 @@ def main():
     with open(CONFIG_DIR / "apartments.json", "r", encoding="utf-8") as f:
         apartments_cfg = json.load(f)
 
-    molit_key = clean_api_key(os.environ.get("MOLIT_API_KEY", ""))
-    applyhome_key = clean_api_key(os.environ.get("APPLYHOME_API_KEY", "") or os.environ.get("MOLIT_API_KEY", ""))
+    raw_molit = os.environ.get("MOLIT_API_KEY", "").strip()
+    raw_apply = (os.environ.get("APPLYHOME_API_KEY", "") or raw_molit).strip()
 
-    if not molit_key:
-        print("[ERROR] MOLIT_API_KEY 환경변수가 설정되지 않았습니다. GitHub Secrets를 확인해 주세요.", file=sys.stderr)
+    if not raw_molit:
+        print("[ERROR] MOLIT_API_KEY 환경변수가 설정되지 않았습니다.", file=sys.stderr)
         sys.exit(1)
 
+    encoded_molit = encode_service_key(raw_molit)
+    decoded_apply = urllib.parse.unquote(raw_apply)
+
+    endpoint = detect_working_molit_endpoint(encoded_molit)
     min_area = float(profile.get("minAreaSqm", 84.0))
     lawd_codes = sorted({apt["lawdCd"] for apt in apartments_cfg["apartments"]})
     months = get_recent_months(6)
 
-    print(f"[INFO] 실거래가 수집 시작: 지역코드={lawd_codes}, 조회기간={months[-1]}~{months[0]}, 최소면적={min_area}㎡")
+    print(f"[INFO] 실거래가 수집 시작: 지역코드={lawd_codes}, 조회기간={months[-1]}~{months[0]}, 최소면적={min_area}㎡", flush=True)
     raw_trades = []
     for code in lawd_codes:
         for ym in months:
-            month_items = fetch_molit_month(molit_key, code, ym)
+            month_items = fetch_molit_month(endpoint, encoded_molit, code, ym)
             raw_trades.extend(month_items)
-            print(f"  - {code} / {ym}: {len(month_items)}건")
+            print(f"  - {code} / {ym}: {len(month_items)}건", flush=True)
+
+    if len(raw_trades) == 0:
+        print("[ERROR] 수집된 실거래가 데이터가 0건입니다. 공공데이터포털 API 승인 상태(발급 후 1~2시간 소요) 또는 활용신청 API명을 확인해 주세요.", file=sys.stderr)
+        sys.exit(1)
 
     apartments_data, week_buckets = aggregate_apartments(raw_trades, apartments_cfg, min_area)
 
-    print("[INFO] 청약홈 분양정보 수집 시작...")
-    subscriptions = fetch_applyhome_notices(applyhome_key)
-    print(f"  - 용인/성남/인접 청약 공고: {len(subscriptions)}건")
+    print("[INFO] 청약홈 분양정보 수집 시작...", flush=True)
+    subscriptions = fetch_applyhome_notices(decoded_apply)
+    print(f"  - 용인/성남/인접 청약 공고: {len(subscriptions)}건", flush=True)
 
     now_kst = datetime.now(KST)
     output = {
@@ -379,7 +397,7 @@ def main():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"[DONE] {DATA_FILE} 저장 완료 (총 수집 거래 {len(raw_trades)}건)")
+    print(f"[DONE] {DATA_FILE} 저장 완료 (총 수집 거래 {len(raw_trades)}건)", flush=True)
 
 
 if __name__ == "__main__":
