@@ -58,6 +58,30 @@
   ],
   "apartments": [
     {
+      "id": "dongcheon-ep1",
+      "stationId": "dongcheon",
+      "name": "래미안 이스트팰리스 1단지",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "이스트팰리스",
+        "1단지"
+      ],
+      "buildYear": 2010
+    },
+    {
+      "id": "dongcheon-ep2",
+      "stationId": "dongcheon",
+      "name": "래미안 이스트팰리스 2단지",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "이스트팰리스",
+        "2단지"
+      ],
+      "buildYear": 2010
+    },
+    {
       "id": "dongcheon-ep3",
       "stationId": "dongcheon",
       "name": "래미안 이스트팰리스 3단지",
@@ -69,6 +93,19 @@
       ],
       "buildYear": 2010,
       "households": 885
+    },
+    {
+      "id": "dongcheon-ep4",
+      "stationId": "dongcheon",
+      "name": "래미안 이스트팰리스 4단지",
+      "lawdCd": "41465",
+      "umdNm": "동천동",
+      "matchKeywords": [
+        "이스트팰리스",
+        "4단지"
+      ],
+      "buildYear": 2010,
+      "households": 489
     },
     {
       "id": "dongcheon-xi",
@@ -84,19 +121,6 @@
       ],
       "buildYear": 2018,
       "households": 1437
-    },
-    {
-      "id": "dongcheon-ep4",
-      "stationId": "dongcheon",
-      "name": "래미안 이스트팰리스 4단지",
-      "lawdCd": "41465",
-      "umdNm": "동천동",
-      "matchKeywords": [
-        "이스트팰리스",
-        "4단지"
-      ],
-      "buildYear": 2010,
-      "households": 489
     },
     {
       "id": "suji-epyeonhan",
@@ -159,6 +183,16 @@
       "households": 534
     },
     {
+      "id": "seongbok-central-xi",
+      "stationId": "seongbok",
+      "name": "성복센트럴자이",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "성복센트럴자이"
+      ]
+    },
+    {
       "id": "seongbok-xi1",
       "stationId": "seongbok",
       "name": "버들치마을 성복자이 1차",
@@ -170,6 +204,65 @@
       ],
       "buildYear": 2010,
       "households": 719
+    },
+    {
+      "id": "seongbok-hillstate1",
+      "stationId": "seongbok",
+      "name": "버들치마을 성복힐스테이트 1차",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "성복힐스테이트",
+        "1차"
+      ],
+      "buildYear": 2010
+    },
+    {
+      "id": "seongbok-hillstate2",
+      "stationId": "seongbok",
+      "name": "버들치마을 성복힐스테이트 2차",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "성복힐스테이트",
+        "2차"
+      ]
+    },
+    {
+      "id": "seongbok-hillstate3",
+      "stationId": "seongbok",
+      "name": "버들치마을 성복힐스테이트 3차",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "성복힐스테이트",
+        "3차"
+      ]
+    },
+    {
+      "id": "seongbok-lg6",
+      "stationId": "seongbok",
+      "name": "성동마을 LG빌리지 6차",
+      "lawdCd": "41465",
+      "umdNm": "성복동",
+      "matchKeywords": [
+        "LG빌리지",
+        "6차"
+      ]
+    },
+    {
+      "id": "seongbok-simgok-gwanggyo-hill",
+      "stationId": "seongbok",
+      "name": "심곡마을 광교힐스테이트",
+      "lawdCd": "41465",
+      "umdNm": "상현동",
+      "matchKeywords": [
+        "광교힐스테이트"
+      ],
+      "excludeKeywords": [
+        "광교상현"
+      ],
+      "buildYear": 2011
     },
     {
       "id": "sanghyeon-gwanggyo-xi",
