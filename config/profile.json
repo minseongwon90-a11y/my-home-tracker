@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "householdName": "우리집 맞춤 조건",
   "isNewlywed": true,
   "hasNewborn": true,
   "newbornBirthDate": "2026-04-25",
   "residenceRegion": "경기도 용인시",
   "isHomeless": true,
-  "isFirstTimeBuyer": true,
+  "isFirstTimeBuyer": false,
   "annualIncomeEok": 1.0,
   "minAreaSqm": 84.0,
   "policyAssumptions": {
@@ -14,7 +14,7 @@
     "newbornLoanMaxAreaSqm": 85.0,
     "newbornLoanLimitEok": 5.0,
     "ltvFirstTimePercent": 70,
-    "ltvGeneralPercent": 50,
+    "ltvGeneralPercent": 40,
     "metroPriceCapRules": [
       {
         "maxPriceEok": 15.0,
@@ -29,7 +29,7 @@
         "maxLoanEok": 2.0
       }
     ],
-    "dsrEstimateLoanCapEok": 5.8,
-    "note": "연소득 1억·주담대 30년 만기·스트레스 DSR 가정 기반 추정치입니다. 실제 대출 한도는 은행 심사 및 정책 개정 시점에 따라 달라질 수 있습니다."
+    "dsrEstimateLoanCapEok": 6.2,
+    "note": "규제지역 무주택(비생애최초) LTV 40% · 연소득 1억(부채 0원) · 40년 만기 스트레스 DSR 3단계 가정 추정치입니다."
   }
 }
