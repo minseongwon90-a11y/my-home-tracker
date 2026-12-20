@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19 08:01 KST",
-  "updatedDate": "2026-12-19",
+  "updatedAt": "2026-12-21 08:10 KST",
+  "updatedDate": "2026-12-21",
   "isSampleData": false,
   "dataSources": {
     "trades": "국토교통부 아파트 매매 실거래가 공개시스템 (apis.data.go.kr)",
@@ -99,7 +99,6 @@
     "guseong-platform"
   ],
   "weekLabels": [
-    "07.06",
     "07.13",
     "07.20",
     "07.27",
@@ -122,10 +121,10 @@
     "11.23",
     "11.30",
     "12.07",
-    "12.14"
+    "12.14",
+    "12.21"
   ],
   "weekKeys": [
-    "2026-07-06",
     "2026-07-13",
     "2026-07-20",
     "2026-07-27",
@@ -148,7 +147,8 @@
     "2026-11-23",
     "2026-11-30",
     "2026-12-07",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-21"
   ],
   "apartments": [
     {
@@ -188,8 +188,8 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             13.2,
+            null,
             null,
             null,
             null,
@@ -278,7 +278,6 @@
             }
           ],
           "weeklyAvgEok": [
-            13.2,
             13.5,
             null,
             null,
@@ -293,6 +292,7 @@
             null,
             14.4,
             12.9,
+            null,
             null,
             null,
             null,
@@ -346,8 +346,8 @@
             null,
             null,
             null,
-            null,
             14.7,
+            null,
             null,
             null,
             null,
@@ -359,8 +359,8 @@
       ],
       "representativeWeeklyEok": [
         null,
-        null,
         13.2,
+        null,
         null,
         null,
         null,
@@ -452,8 +452,8 @@
             null,
             null,
             null,
-            null,
             13.0,
+            null,
             null,
             null,
             null,
@@ -503,8 +503,8 @@
             null,
             null,
             null,
-            null,
             13.45,
+            null,
             null,
             null,
             null,
@@ -578,7 +578,6 @@
             }
           ],
           "weeklyAvgEok": [
-            12.43,
             null,
             null,
             null,
@@ -595,6 +594,7 @@
             null,
             13.95,
             14.1,
+            null,
             null,
             null,
             null,
@@ -649,8 +649,8 @@
             null,
             null,
             null,
-            null,
             14.0,
+            null,
             null,
             null,
             null
@@ -675,8 +675,8 @@
         null,
         null,
         null,
-        null,
         13.0,
+        null,
         null,
         null,
         null,
@@ -774,7 +774,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             11.4,
             null,
             null,
@@ -796,6 +795,7 @@
             null,
             null,
             13.3,
+            null,
             null,
             null
           ]
@@ -845,8 +845,8 @@
             null,
             null,
             null,
-            null,
             14.3,
+            null,
             null,
             null,
             null
@@ -891,9 +891,9 @@
             }
           ],
           "weeklyAvgEok": [
-            13.1,
             null,
             13.8,
+            null,
             null,
             null,
             null,
@@ -971,7 +971,6 @@
           "weeklyAvgEok": [
             null,
             null,
-            null,
             9.5,
             null,
             null,
@@ -985,6 +984,7 @@
             null,
             null,
             13.38,
+            null,
             null,
             null,
             null,
@@ -1034,8 +1034,8 @@
             null,
             null,
             null,
-            null,
             15.35,
+            null,
             null,
             null,
             null,
@@ -1086,7 +1086,6 @@
             }
           ],
           "weeklyAvgEok": [
-            13.1,
             null,
             null,
             null,
@@ -1109,12 +1108,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         11.4,
         null,
         null,
@@ -1136,6 +1135,7 @@
         null,
         null,
         13.3,
+        null,
         null,
         null
       ],
@@ -1204,7 +1204,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             15.8,
             null,
             null,
@@ -1218,6 +1217,7 @@
             null,
             12.4,
             13.4,
+            null,
             null,
             null,
             null,
@@ -1284,7 +1284,6 @@
             null,
             null,
             null,
-            null,
             12.6,
             null,
             null,
@@ -1292,6 +1291,7 @@
             null,
             null,
             12.95,
+            null,
             null
           ]
         },
@@ -1413,7 +1413,6 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             14.0,
             null,
             null,
@@ -1428,6 +1427,7 @@
             null,
             14.1,
             14.0,
+            null,
             null,
             null,
             null,
@@ -1490,7 +1490,6 @@
             null,
             null,
             null,
-            null,
             12.99,
             null,
             null,
@@ -1500,12 +1499,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         15.8,
         null,
         null,
@@ -1519,6 +1518,7 @@
         null,
         12.4,
         13.4,
+        null,
         null,
         null,
         null,
@@ -1622,7 +1622,6 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             11.35,
             null,
             null,
@@ -1644,6 +1643,7 @@
             null,
             null,
             13.3,
+            null,
             null
           ]
         },
@@ -1686,7 +1686,6 @@
             }
           ],
           "weeklyAvgEok": [
-            14.0,
             null,
             null,
             null,
@@ -1709,12 +1708,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         null,
         11.35,
         null,
@@ -1737,6 +1736,7 @@
         null,
         null,
         13.3,
+        null,
         null
       ],
       "totalTrades6m": 9,
@@ -1830,7 +1830,6 @@
             }
           ],
           "weeklyAvgEok": [
-            16.5,
             null,
             16.9,
             17.2,
@@ -1851,6 +1850,7 @@
             18.3,
             17.55,
             17.75,
+            null,
             null,
             null,
             null
@@ -1882,8 +1882,8 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             21.3,
+            null,
             null,
             null,
             null,
@@ -1910,7 +1910,6 @@
         }
       ],
       "representativeWeeklyEok": [
-        16.5,
         null,
         16.9,
         17.2,
@@ -1931,6 +1930,7 @@
         18.3,
         17.55,
         17.75,
+        null,
         null,
         null,
         null
@@ -2040,7 +2040,6 @@
             null,
             null,
             null,
-            null,
             14.5,
             14.9,
             15.1,
@@ -2048,6 +2047,7 @@
             null,
             15.2,
             15.2,
+            null,
             null,
             null
           ]
@@ -2103,7 +2103,6 @@
             null,
             null,
             null,
-            null,
             14.95,
             null,
             null,
@@ -2114,12 +2113,12 @@
             null,
             15.9,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         null,
         null,
         null,
@@ -2141,6 +2140,7 @@
         null,
         15.2,
         15.2,
+        null,
         null,
         null
       ],
@@ -2210,9 +2210,9 @@
             null,
             null,
             null,
-            null,
             14.75,
             15.9,
+            null,
             null,
             null,
             null,
@@ -2238,9 +2238,9 @@
         null,
         null,
         null,
-        null,
         14.75,
         15.9,
+        null,
         null,
         null,
         null,
@@ -2340,7 +2340,6 @@
             }
           ],
           "weeklyAvgEok": [
-            12.8,
             18.05,
             18.7,
             16.5,
@@ -2362,6 +2361,7 @@
             null,
             null,
             18.2,
+            null,
             null,
             null
           ]
@@ -2431,7 +2431,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             17.8,
             null,
             null,
@@ -2452,6 +2451,7 @@
             18.8,
             null,
             18.6,
+            null,
             null,
             null,
             null
@@ -2509,7 +2509,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             19.23,
             null,
             null,
@@ -2532,12 +2531,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        12.8,
         18.05,
         18.7,
         16.5,
@@ -2559,6 +2558,7 @@
         null,
         null,
         18.2,
+        null,
         null,
         null
       ],
@@ -2640,10 +2640,10 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             14.4,
             15.45,
             15.1,
+            null,
             null,
             null,
             null,
@@ -2731,7 +2731,6 @@
             }
           ],
           "weeklyAvgEok": [
-            15.0,
             null,
             null,
             null,
@@ -2754,15 +2753,16 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         14.4,
         15.45,
         15.1,
+        null,
         null,
         null,
         null,
@@ -2848,7 +2848,6 @@
             null,
             null,
             null,
-            null,
             9.75,
             null,
             null,
@@ -2857,6 +2856,7 @@
             null,
             null,
             9.35,
+            null,
             null,
             null,
             null
@@ -2918,9 +2918,9 @@
             null,
             null,
             null,
-            null,
             9.9,
             9.8,
+            null,
             null,
             null,
             null,
@@ -2967,8 +2967,8 @@
             null,
             null,
             null,
-            null,
             9.8,
+            null,
             null,
             null,
             null,
@@ -3032,7 +3032,6 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             11.5,
             null,
             null,
@@ -3054,12 +3053,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         null,
         null,
         null,
@@ -3080,6 +3079,7 @@
         null,
         null,
         9.35,
+        null,
         null,
         null,
         null
@@ -3147,10 +3147,10 @@
             null,
             null,
             null,
-            null,
             10.75,
             null,
             9.4,
+            null,
             null,
             null,
             null,
@@ -3199,8 +3199,8 @@
             null,
             null,
             null,
-            null,
             10.85,
+            null,
             null,
             null,
             null,
@@ -3296,11 +3296,11 @@
             null,
             null,
             null,
-            null,
             11.9,
             11.77,
             null,
             11.5,
+            null,
             null,
             null
           ]
@@ -3343,8 +3343,8 @@
             null,
             null,
             null,
-            null,
             11.7,
+            null,
             null,
             null,
             null,
@@ -3370,10 +3370,10 @@
         null,
         null,
         null,
-        null,
         10.75,
         null,
         9.4,
+        null,
         null,
         null,
         null,
@@ -3476,7 +3476,6 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             10.5,
             10.8,
             null,
@@ -3496,6 +3495,7 @@
             null,
             null,
             11.46,
+            null,
             null,
             null,
             null
@@ -3579,7 +3579,6 @@
             }
           ],
           "weeklyAvgEok": [
-            10.0,
             null,
             11.0,
             null,
@@ -3602,12 +3601,12 @@
             null,
             12.3,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         null,
         10.5,
         10.8,
@@ -3628,6 +3627,7 @@
         null,
         null,
         11.46,
+        null,
         null,
         null,
         null
@@ -3691,8 +3691,8 @@
             null,
             null,
             null,
-            null,
             10.4,
+            null,
             null,
             null
           ]
@@ -3775,7 +3775,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             10.33,
             10.3,
             null,
@@ -3792,6 +3791,7 @@
             10.85,
             null,
             10.95,
+            null,
             null,
             null,
             null,
@@ -3840,8 +3840,8 @@
             }
           ],
           "weeklyAvgEok": [
-            6.9,
             9.8,
+            null,
             null,
             null,
             null,
@@ -3918,10 +3918,10 @@
             }
           ],
           "weeklyAvgEok": [
-            9.5,
             null,
             10.3,
             11.1,
+            null,
             null,
             null,
             null,
@@ -3996,7 +3996,6 @@
             }
           ],
           "weeklyAvgEok": [
-            10.5,
             null,
             null,
             null,
@@ -4011,6 +4010,7 @@
             null,
             null,
             11.8,
+            null,
             null,
             null,
             null,
@@ -4044,8 +4044,8 @@
         null,
         null,
         null,
-        null,
         10.4,
+        null,
         null,
         null
       ],
@@ -4112,7 +4112,6 @@
             null,
             null,
             null,
-            null,
             10.47,
             null,
             null,
@@ -4123,6 +4122,7 @@
             null,
             null,
             11.38,
+            null,
             null,
             null
           ]
@@ -4205,7 +4205,6 @@
             }
           ],
           "weeklyAvgEok": [
-            10.5,
             null,
             11.0,
             null,
@@ -4228,7 +4227,8 @@
             10.6,
             null,
             null,
-            7.3
+            7.3,
+            null
           ]
         },
         {
@@ -4283,7 +4283,6 @@
             null,
             null,
             null,
-            null,
             10.3,
             null,
             null,
@@ -4291,6 +4290,7 @@
             null,
             null,
             10.68,
+            null,
             null,
             null,
             null
@@ -4361,7 +4361,6 @@
         null,
         null,
         null,
-        null,
         10.47,
         null,
         null,
@@ -4372,6 +4371,7 @@
         null,
         null,
         11.38,
+        null,
         null,
         null
       ],
@@ -4467,7 +4467,6 @@
           ],
           "weeklyAvgEok": [
             null,
-            null,
             11.95,
             null,
             null,
@@ -4488,6 +4487,7 @@
             null,
             null,
             12.4,
+            null,
             null,
             null
           ]
@@ -4569,7 +4569,6 @@
             null,
             null,
             null,
-            null,
             13.0,
             null,
             null,
@@ -4580,6 +4579,7 @@
             null,
             null,
             12.95,
+            null,
             null
           ]
         },
@@ -4635,7 +4635,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             12.4,
             null,
             null,
@@ -4658,12 +4657,12 @@
             null,
             13.35,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         null,
         11.95,
         null,
@@ -4685,6 +4684,7 @@
         null,
         null,
         12.4,
+        null,
         null,
         null
       ],
@@ -4779,7 +4779,6 @@
             }
           ],
           "weeklyAvgEok": [
-            null,
             16.23,
             15.9,
             null,
@@ -4802,12 +4801,12 @@
             17.2,
             null,
             17.5,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        null,
         16.23,
         15.9,
         null,
@@ -4830,6 +4829,7 @@
         17.2,
         null,
         17.5,
+        null,
         null
       ],
       "totalTrades6m": 9,
@@ -4949,7 +4949,6 @@
             }
           ],
           "weeklyAvgEok": [
-            9.7,
             null,
             null,
             null,
@@ -4966,6 +4965,7 @@
             null,
             10.5,
             10.5,
+            null,
             null,
             null,
             null,
@@ -5040,7 +5040,6 @@
             }
           ],
           "weeklyAvgEok": [
-            9.75,
             null,
             null,
             null,
@@ -5053,6 +5052,7 @@
             null,
             null,
             10.0,
+            null,
             null,
             null,
             null,
@@ -5116,7 +5116,6 @@
             null,
             null,
             null,
-            null,
             10.97,
             null,
             null,
@@ -5127,6 +5126,7 @@
             null,
             null,
             11.0,
+            null,
             null,
             null
           ]
@@ -5183,7 +5183,6 @@
             }
           ],
           "weeklyAvgEok": [
-            10.62,
             null,
             null,
             null,
@@ -5206,12 +5205,12 @@
             null,
             null,
             null,
+            null,
             null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        9.7,
         null,
         null,
         null,
@@ -5228,6 +5227,7 @@
         null,
         10.5,
         10.5,
+        null,
         null,
         null,
         null,
@@ -5327,7 +5327,6 @@
             }
           ],
           "weeklyAvgEok": [
-            8.1,
             8.69,
             8.28,
             8.72,
@@ -5350,12 +5349,12 @@
             9.03,
             9.0,
             null,
-            9.27
+            9.27,
+            null
           ]
         }
       ],
       "representativeWeeklyEok": [
-        8.1,
         8.69,
         8.28,
         8.72,
@@ -5378,7 +5377,8 @@
         9.03,
         9.0,
         null,
-        9.27
+        9.27,
+        null
       ],
       "totalTrades6m": 28,
       "source": "국토교통부 실거래가 공개시스템"
@@ -5470,63 +5470,10 @@
       "umdNm": "구미동",
       "buildYear": 1995,
       "households": 882,
-      "areas": [
-        {
-          "areaGroup": 130,
-          "areaLabel": "130㎡",
-          "latestPriceEok": 22.0,
-          "latestPriceMan": 220000,
-          "latestDate": "2026-07-15",
-          "latestFloor": "6",
-          "latestAreaExact": 130.83,
-          "diffMan": 0,
-          "tradeCount6m": 1,
-          "recentTrades": [
-            {
-              "lawdCd": "41135",
-              "umdNm": "구미동",
-              "aptNm": "까치마을(3단지)(신원)",
-              "priceMan": 220000,
-              "priceEok": 22.0,
-              "areaSqm": 130.83,
-              "areaGroup": 130,
-              "dealDate": "2026-07-15",
-              "floor": "6",
-              "buildYear": "1995",
-              "dealingGbn": "중개거래"
-            }
-          ],
-          "weeklyAvgEok": [
-            null,
-            22.0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        }
-      ],
+      "areas": [],
       "representativeWeeklyEok": [
         null,
-        22.0,
+        null,
         null,
         null,
         null,
@@ -5550,7 +5497,7 @@
         null,
         null
       ],
-      "totalTrades6m": 1,
+      "totalTrades6m": 0,
       "source": "국토교통부 실거래가 공개시스템"
     },
     {
@@ -5687,8 +5634,8 @@
             null,
             null,
             null,
-            null,
             15.85,
+            null,
             null,
             null
           ]
@@ -5738,8 +5685,8 @@
             null,
             null,
             null,
-            null,
             15.7,
+            null,
             null,
             null,
             null
@@ -5767,8 +5714,8 @@
         null,
         null,
         null,
-        null,
         15.85,
+        null,
         null,
         null
       ],
@@ -5794,7 +5741,7 @@
           "latestFloor": "8",
           "latestAreaExact": 84.55,
           "diffMan": 8800,
-          "tradeCount6m": 2,
+          "tradeCount6m": 3,
           "recentTrades": [
             {
               "lawdCd": "41463",
@@ -5821,10 +5768,22 @@
               "floor": "13",
               "buildYear": "2003",
               "dealingGbn": "중개거래"
+            },
+            {
+              "lawdCd": "41463",
+              "umdNm": "보정동",
+              "aptNm": "행원마을동아솔레시티",
+              "priceMan": 93500,
+              "priceEok": 9.35,
+              "areaSqm": 84.55,
+              "areaGroup": 84,
+              "dealDate": "2026-07-03",
+              "floor": "10",
+              "buildYear": "2003",
+              "dealingGbn": "중개거래"
             }
           ],
           "weeklyAvgEok": [
-            null,
             null,
             null,
             null,
@@ -5847,6 +5806,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -5858,8 +5818,8 @@
           "latestDate": "2026-10-26",
           "latestFloor": "18",
           "latestAreaExact": 98.96,
-          "diffMan": 0,
-          "tradeCount6m": 1,
+          "diffMan": 4000,
+          "tradeCount6m": 2,
           "recentTrades": [
             {
               "lawdCd": "41463",
@@ -5871,6 +5831,19 @@
               "areaGroup": 98,
               "dealDate": "2026-10-26",
               "floor": "18",
+              "buildYear": "2003",
+              "dealingGbn": "중개거래"
+            },
+            {
+              "lawdCd": "41463",
+              "umdNm": "보정동",
+              "aptNm": "행원마을동아솔레시티",
+              "priceMan": 95000,
+              "priceEok": 9.5,
+              "areaSqm": 98.96,
+              "areaGroup": 98,
+              "dealDate": "2026-07-03",
+              "floor": "3",
               "buildYear": "2003",
               "dealingGbn": "중개거래"
             }
@@ -5891,8 +5864,8 @@
             null,
             null,
             null,
-            null,
             9.9,
+            null,
             null,
             null,
             null,
@@ -5981,10 +5954,10 @@
             null,
             null,
             null,
-            null,
             10.0,
             11.2,
             10.1,
+            null,
             null,
             null,
             null,
@@ -6001,8 +5974,8 @@
           "latestDate": "2026-10-07",
           "latestFloor": "5",
           "latestAreaExact": 152.39,
-          "diffMan": 0,
-          "tradeCount6m": 1,
+          "diffMan": -2000,
+          "tradeCount6m": 2,
           "recentTrades": [
             {
               "lawdCd": "41463",
@@ -6014,6 +5987,19 @@
               "areaGroup": 152,
               "dealDate": "2026-10-07",
               "floor": "5",
+              "buildYear": "2003",
+              "dealingGbn": "중개거래"
+            },
+            {
+              "lawdCd": "41463",
+              "umdNm": "보정동",
+              "aptNm": "행원마을동아솔레시티",
+              "priceMan": 115000,
+              "priceEok": 11.5,
+              "areaSqm": 152.39,
+              "areaGroup": 152,
+              "dealDate": "2026-07-01",
+              "floor": "7",
               "buildYear": "2003",
               "dealingGbn": "중개거래"
             }
@@ -6031,8 +6017,8 @@
             null,
             null,
             null,
-            null,
             11.3,
+            null,
             null,
             null,
             null,
@@ -6090,8 +6076,8 @@
             null,
             null,
             null,
-            null,
             12.0,
+            null,
             null,
             null,
             null
@@ -6140,8 +6126,8 @@
             null,
             null,
             null,
-            null,
             12.2,
+            null,
             null,
             null,
             null,
@@ -6190,8 +6176,8 @@
             null,
             null,
             null,
-            null,
             13.0,
+            null,
             null,
             null,
             null,
@@ -6217,7 +6203,6 @@
         null,
         null,
         null,
-        null,
         9.22,
         null,
         null,
@@ -6226,9 +6211,10 @@
         null,
         null,
         null,
+        null,
         null
       ],
-      "totalTrades6m": 11,
+      "totalTrades6m": 14,
       "source": "국토교통부 실거래가 공개시스템"
     },
     {
@@ -6284,8 +6270,8 @@
       "receiptStartDate": "2026-12-21",
       "receiptEndDate": "2026-12-24",
       "winnerDate": "2026-12-31",
-      "dDay": 2,
-      "status": "접수예정",
+      "dDay": 0,
+      "status": "접수중",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
       "isYonginPriority": false,
       "source": "한국부동산원 청약홈 분양정보 API"
@@ -6302,7 +6288,7 @@
       "receiptStartDate": "2026-12-14",
       "receiptEndDate": "2026-12-17",
       "winnerDate": "2026-12-23",
-      "dDay": -5,
+      "dDay": -7,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595",
       "isYonginPriority": true,
@@ -6320,7 +6306,7 @@
       "receiptStartDate": "2026-12-14",
       "receiptEndDate": "2026-12-15",
       "winnerDate": "2026-12-21",
-      "dDay": -5,
+      "dDay": -7,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
       "isYonginPriority": true,
@@ -6338,7 +6324,7 @@
       "receiptStartDate": "2026-12-14",
       "receiptEndDate": "2026-12-14",
       "winnerDate": "2026-12-17",
-      "dDay": -5,
+      "dDay": -7,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910315&pblancNo=2026910315",
       "isYonginPriority": true,
@@ -6356,7 +6342,7 @@
       "receiptStartDate": "2026-12-07",
       "receiptEndDate": "2026-12-10",
       "winnerDate": "2026-12-16",
-      "dDay": -12,
+      "dDay": -14,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
       "isYonginPriority": true,
@@ -6374,7 +6360,7 @@
       "receiptStartDate": "2026-12-01",
       "receiptEndDate": "2026-12-01",
       "winnerDate": "2026-12-04",
-      "dDay": -18,
+      "dDay": -20,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910302&pblancNo=2026910302",
       "isYonginPriority": false,
@@ -6392,7 +6378,7 @@
       "receiptStartDate": "2026-11-30",
       "receiptEndDate": "2026-11-30",
       "winnerDate": "2026-12-03",
-      "dDay": -19,
+      "dDay": -21,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910305&pblancNo=2026910305",
       "isYonginPriority": false,
@@ -6410,7 +6396,7 @@
       "receiptStartDate": "2026-11-30",
       "receiptEndDate": "2026-11-30",
       "winnerDate": "2026-12-03",
-      "dDay": -19,
+      "dDay": -21,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910304&pblancNo=2026910304",
       "isYonginPriority": false,
@@ -6428,7 +6414,7 @@
       "receiptStartDate": "2026-11-18",
       "receiptEndDate": "2026-11-18",
       "winnerDate": "2026-11-23",
-      "dDay": -31,
+      "dDay": -33,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910299&pblancNo=2026910299",
       "isYonginPriority": true,
@@ -6446,7 +6432,7 @@
       "receiptStartDate": "2026-11-09",
       "receiptEndDate": "2026-11-11",
       "winnerDate": "2026-11-17",
-      "dDay": -40,
+      "dDay": -42,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000528&pblancNo=2026000528",
       "isYonginPriority": false,
@@ -6464,7 +6450,7 @@
       "receiptStartDate": "2026-11-09",
       "receiptEndDate": "2026-11-11",
       "winnerDate": "2026-11-18",
-      "dDay": -40,
+      "dDay": -42,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000527&pblancNo=2026000527",
       "isYonginPriority": false,
@@ -6482,7 +6468,7 @@
       "receiptStartDate": "2026-11-09",
       "receiptEndDate": "2026-11-12",
       "winnerDate": "2026-11-18",
-      "dDay": -40,
+      "dDay": -42,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000535&pblancNo=2026000535",
       "isYonginPriority": true,
@@ -6500,7 +6486,7 @@
       "receiptStartDate": "2026-11-02",
       "receiptEndDate": "2026-11-02",
       "winnerDate": "2026-11-05",
-      "dDay": -47,
+      "dDay": -49,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910275&pblancNo=2026910275",
       "isYonginPriority": false,
@@ -6518,7 +6504,7 @@
       "receiptStartDate": "2026-10-26",
       "receiptEndDate": "2026-10-26",
       "winnerDate": "2026-10-29",
-      "dDay": -54,
+      "dDay": -56,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930044&pblancNo=2026930044",
       "isYonginPriority": false,
@@ -6536,7 +6522,7 @@
       "receiptStartDate": "2026-10-26",
       "receiptEndDate": "2026-10-26",
       "winnerDate": "2026-10-29",
-      "dDay": -54,
+      "dDay": -56,
       "status": "마감",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910265&pblancNo=2026910265",
       "isYonginPriority": false,
